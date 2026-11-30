@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="800.39952pt" height="368.704682pt" viewBox="0 0 800.39952 368.704682" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T16:08:04.811637</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 368.704682 
+L 800.39952 368.704682 
+L 800.39952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 60.4269)">VJ Edgecombe</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 74.89565)">SG · distanza 0.66</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 88.307369)">PTS36 16.5 · AST36 4.3</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 101.807369)">ORB36 1.7 · DRB36 4.1</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 111.667525)"/>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 127.9269)">Jaden Ivey</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 142.39565)">SG · distanza 0.68</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 155.807369)">PTS36 17.0 · AST36 3.7</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 169.307369)">ORB36 1.3 · DRB36 3.6</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 179.167525)"/>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 195.822212)">Quentin Grimes</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 209.89565)">SG · distanza 0.73</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 223.307369)">PTS36 16.4 · AST36 4.0</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(18.871193 236.807369)">ORB36 0.8 · DRB36 3.7</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0173b2" x="201.71988" y="39.319933" transform="rotate(-0 201.71988 39.319933)">Cluster 0</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 61.39565)">Precious Achiuwa</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 74.89565)">C · distanza 1.28</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 88.307369)">PTS36 15.2 · AST36 2.1</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 101.807369)">ORB36 3.7 · DRB36 6.5</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 111.667525)"/>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 127.965962)">Jakob Poeltl</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 142.39565)">C · distanza 1.34</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 155.807369)">PTS36 15.4 · AST36 2.9</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 169.307369)">ORB36 3.6 · DRB36 6.5</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 179.167525)"/>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 195.4269)">Marvin Bagley III</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 209.89565)">PF · distanza 1.37</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 223.307369)">PTS36 18.8 · AST36 2.5</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #163047" transform="translate(415.830953 236.807369)">ORB36 4.5 · DRB36 6.5</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #de8f05" x="598.67964" y="39.319933" transform="rotate(-0 598.67964 39.319933)">Cluster 1</text>
+   </g>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #163047" x="20.03976" y="20.117344" transform="rotate(-0 20.03976 20.117344)">Tre giocatori vicini a ogni centroide · A, K=2</text>
+  </g>
+  <g id="text_6">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #526777" transform="translate(20.03976 347.639233)">Selezione per distanza nello spazio completo standardizzato. Le distanze non sono probabilità; nomi, ruoli e altre caratteristiche sono nelle</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #526777" transform="translate(20.03976 358.441694)">tabelle.</text>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,2 @@
+# Mantiene identici i byte verificati dai manifest, anche con core.autocrlf.
+* -text

@@ -1,0 +1,4 @@
+﻿comparison,left_id,right_id,left_name,right_name,left_position,right_position,left_cluster,right_cluster,relation,distance_in_original_8d_space
+jokic_gobert,jokicni01,goberru01,Nikola Jokić,Rudy Gobert,C,C,1,2,same_role_different_profile,6.98872229535
+doncic_lebron,doncilu01,jamesle01,Luka Dončić,LeBron James,PG,SF,1,1,different_role_same_profile,3.60401614494
+curry_brunson,curryst01,brunsja01,Stephen Curry,Jalen Brunson,PG,PG,1,1,same_role_same_profile,3.03083960693

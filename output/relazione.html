@@ -1,0 +1,656 @@
+<!doctype html><html lang='it'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Oltre i ruoli — Risultati Python</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;margin:0;color:#173348;background:#eef3f6;line-height:1.65}
+    main{max-width:1160px;margin:auto;background:white;padding:48px}h1{font-size:42px;line-height:1.15;margin:12px 0 20px}
+    h2{margin-top:46px;color:#126e78;font-size:25px}p{max-width:1000px}.eyebrow{letter-spacing:.12em;font-size:12px;font-weight:700}
+    .lead{font-size:20px}.cards{display:flex;gap:16px;flex-wrap:wrap;margin:30px 0}.card{padding:20px;background:#edf6f7;flex:1;min-width:130px}
+    .number{font-size:32px;font-weight:700}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+    th,td{padding:10px;text-align:left;border-bottom:1px solid #dbe5eb}th{background:#eaf2f6}figure{margin:36px 0}
+    img{width:100%;height:auto}figcaption{font-size:13px;color:#506575}.muted{color:#526b79}a{color:#076e82}
+    .notice{padding:16px;border-left:4px solid #bd642a;background:#fff5e9}code{background:#edf3f6;padding:2px 5px}
+    @media print{body{background:white}main{padding:0}figure,table{break-inside:avoid}h2{break-after:avoid}}
+    </style><main>
+<div class='eyebrow'>PRINCIPI E MODELLI DELLA PERCEZIONE · NBA 2025/26</div>
+<h1>Oltre i ruoli:<br>i profili dei giocatori NBA</h1>
+<p class='lead'>Il campione comprende 377 giocatori su 582 giocatori stagionali. Nella rappresentazione A, K*=2, silhouette media 0.292 e ARI rispetto ai ruoli 0.145. La partizione descrive somiglianze statistiche nelle caratteristiche scelte; non identifica categorie naturali né misura direttamente la percezione umana.</p>
+<div class='cards'><div class='card'><div class='number'>377</div>Giocatori</div><div class='card'><div class='number'>2</div>K principale</div><div class='card'><div class='number'>0.292</div>Silhouette A</div><div class='card'><div class='number'>0.145</div>ARI con i ruoli</div></div>
+<h2>Che cosa emerge e come leggerlo</h2>
+<p>K è scelto senza Pos. Tra migliore silhouette, miglior vicino e K=5: K minimo entro 0.02 dal massimo, ARI mediano fra seed &gt;=0.90 e tutti i gruppi &gt;=10. In assenza: massimo silhouette, con limiti espliciti. Pos non viene consultata. Rosa esaminata: [2, 3, 5]. Candidati ammissibili: [2]. Fallback: False.</p>
+<p>Riferimento rimescolato: T reale=0.292; mediana dei massimi rimescolati=0.136; percentili 10-90=[0.128, 0.145]. Il massimo reale supera tutti i massimi rimescolati osservati. Quota empirica &gt;= reale: 0/100. Le associazioni continue possono produrre questo risultato anche senza gruppi discreti.</p>
+<p>Confronto A/B a K*=2: ARI=0.841. Dopo allineamento ungherese descrittivo cambiano gruppo 14/377 giocatori (3.7%). I modelli e l&#x27;ARI conservano le etichette originali.</p>
+<p>Stabilità su sottocampioni dell&#x27;80%: A: mediana ARI 0.913, percentili 10-90 [0.633, 1.000], 100 repliche; B: mediana ARI 0.942, percentili 10-90 [0.884, 1.000], 100 repliche. Gli stessi ID sono campionati in A/B e lo scaler è ristimato in ogni sottocampione. Questi percentili non sono intervalli di confidenza.</p>
+<p>La silhouette media 0.292, le 11 silhouette negative e i margini dai centroidi vanno letti insieme: K-means assegna comunque tutti i giocatori a un gruppo. Il confronto a K=5 offre una lettura più dettagliata, distinta dal modello principale.</p>
+<h2>Modelli principali e confronto a cinque gruppi</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>representation</th>
+      <th>k</th>
+      <th>silhouette</th>
+      <th>ari_positions</th>
+      <th>min_cluster_size</th>
+      <th>negative_silhouettes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>2</td>
+      <td>0.292</td>
+      <td>0.145</td>
+      <td>84</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>5</td>
+      <td>0.178</td>
+      <td>0.213</td>
+      <td>51</td>
+      <td>28</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>2</td>
+      <td>0.371</td>
+      <td>0.155</td>
+      <td>80</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>5</td>
+      <td>0.221</td>
+      <td>0.227</td>
+      <td>52</td>
+      <td>27</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Descrizioni basate sui centroidi</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>representation</th>
+      <th>k</th>
+      <th>cluster</th>
+      <th>n</th>
+      <th>data_based_description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>2</td>
+      <td>0</td>
+      <td>293</td>
+      <td>3PA36 +0.31z / AST36 +0.14z; ORB36 -0.41z</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>2</td>
+      <td>1</td>
+      <td>84</td>
+      <td>ORB36 +1.44z / BLK36 +1.26z; 3PA36 -1.08z</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>5</td>
+      <td>0</td>
+      <td>66</td>
+      <td>STL36 +1.31z / ORB36 +0.00z; PTS36 -0.78z</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>5</td>
+      <td>1</td>
+      <td>76</td>
+      <td>AST36 +1.47z / TOV36 +1.39z; ORB36 -0.55z</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>5</td>
+      <td>2</td>
+      <td>51</td>
+      <td>ORB36 +1.94z / BLK36 +1.67z; 3PA36 -1.56z</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>5</td>
+      <td>3</td>
+      <td>113</td>
+      <td>3PA36 +0.63z / PTS36 -0.18z; DRB36 -0.70z</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>5</td>
+      <td>4</td>
+      <td>71</td>
+      <td>DRB36 +0.69z / BLK36 +0.30z; STL36 -0.54z</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>2</td>
+      <td>0</td>
+      <td>297</td>
+      <td>3PAr +0.31z / AST36 +0.12z; ORB36 -0.39z</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>2</td>
+      <td>1</td>
+      <td>80</td>
+      <td>ORB36 +1.45z / BLK36 +1.35z; 3PAr -1.15z</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>5</td>
+      <td>0</td>
+      <td>113</td>
+      <td>3PAr +0.78z / AST36 -0.33z; DRB36 -0.69z</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>5</td>
+      <td>1</td>
+      <td>52</td>
+      <td>ORB36 +1.89z / BLK36 +1.63z; 3PAr -1.61z</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>5</td>
+      <td>2</td>
+      <td>85</td>
+      <td>DRB36 +0.56z / BLK36 +0.34z; AST36 -0.45z</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>5</td>
+      <td>3</td>
+      <td>65</td>
+      <td>STL36 +1.50z / 3PAr +0.24z; DRB36 -0.44z</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>5</td>
+      <td>4</td>
+      <td>62</td>
+      <td>AST36 +1.69z / STL36 +0.17z; BLK36 -0.58z</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Sensibilità a partecipazione e scala</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>check</th>
+      <th>representation</th>
+      <th>value</th>
+      <th>k</th>
+      <th>n</th>
+      <th>n_common</th>
+      <th>ari</th>
+      <th>changed_after_alignment</th>
+      <th>silhouette_in_own_geometry</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>minutes</td>
+      <td>A</td>
+      <td>300</td>
+      <td>2</td>
+      <td>422</td>
+      <td>377</td>
+      <td>0.898</td>
+      <td>9</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>minutes</td>
+      <td>B</td>
+      <td>300</td>
+      <td>2</td>
+      <td>422</td>
+      <td>377</td>
+      <td>1.000</td>
+      <td>0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>minutes</td>
+      <td>A</td>
+      <td>750</td>
+      <td>2</td>
+      <td>333</td>
+      <td>333</td>
+      <td>0.874</td>
+      <td>10</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>minutes</td>
+      <td>B</td>
+      <td>750</td>
+      <td>2</td>
+      <td>333</td>
+      <td>333</td>
+      <td>0.932</td>
+      <td>5</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>scale</td>
+      <td>A</td>
+      <td>robust</td>
+      <td>2</td>
+      <td>377</td>
+      <td>377</td>
+      <td>0.835</td>
+      <td>15</td>
+      <td>0.303</td>
+    </tr>
+    <tr>
+      <td>scale</td>
+      <td>A</td>
+      <td>none</td>
+      <td>2</td>
+      <td>377</td>
+      <td>377</td>
+      <td>-0.034</td>
+      <td>172</td>
+      <td>0.365</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Eterogeneità dei ruoli nel modello principale A</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>position</th>
+      <th>n</th>
+      <th>most_frequent_cluster</th>
+      <th>largest_cluster_share</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PG</td>
+      <td>69</td>
+      <td>0</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <td>SG</td>
+      <td>101</td>
+      <td>0</td>
+      <td>0.990</td>
+    </tr>
+    <tr>
+      <td>SF</td>
+      <td>67</td>
+      <td>0</td>
+      <td>0.925</td>
+    </tr>
+    <tr>
+      <td>PF</td>
+      <td>73</td>
+      <td>0</td>
+      <td>0.726</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>67</td>
+      <td>1</td>
+      <td>0.866</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Rappresentazione A/B</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>k</th>
+      <th>ari_A_B</th>
+      <th>changed_after_alignment</th>
+      <th>n</th>
+      <th>fraction_changed_after_alignment</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2</td>
+      <td>0.841</td>
+      <td>14</td>
+      <td>377</td>
+      <td>0.037</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>0.623</td>
+      <td>65</td>
+      <td>377</td>
+      <td>0.172</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Approfondimento: modifiche alle caratteristiche applicate separatamente</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>variant</th>
+      <th>k</th>
+      <th>n</th>
+      <th>ari_vs_A</th>
+      <th>ari_vs_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>drop_PTS_TOV_only</td>
+      <td>5</td>
+      <td>377</td>
+      <td>0.651</td>
+      <td>0.726</td>
+    </tr>
+    <tr>
+      <td>replace_3PA36_only</td>
+      <td>5</td>
+      <td>377</td>
+      <td>0.633</td>
+      <td>0.686</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Tre esempi per cluster, scelti per vicinanza al centroide</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Player</th>
+      <th>Pos</th>
+      <th>cluster</th>
+      <th>distance_to_centroid</th>
+      <th>PTS36</th>
+      <th>AST36</th>
+      <th>ORB36</th>
+      <th>DRB36</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>VJ Edgecombe</td>
+      <td>SG</td>
+      <td>0</td>
+      <td>0.657</td>
+      <td>16.456</td>
+      <td>4.323</td>
+      <td>1.674</td>
+      <td>4.131</td>
+    </tr>
+    <tr>
+      <td>Jaden Ivey</td>
+      <td>SG</td>
+      <td>0</td>
+      <td>0.682</td>
+      <td>16.979</td>
+      <td>3.654</td>
+      <td>1.290</td>
+      <td>3.600</td>
+    </tr>
+    <tr>
+      <td>Quentin Grimes</td>
+      <td>SG</td>
+      <td>0</td>
+      <td>0.729</td>
+      <td>16.417</td>
+      <td>3.982</td>
+      <td>0.751</td>
+      <td>3.704</td>
+    </tr>
+    <tr>
+      <td>Precious Achiuwa</td>
+      <td>C</td>
+      <td>1</td>
+      <td>1.279</td>
+      <td>15.184</td>
+      <td>2.084</td>
+      <td>3.652</td>
+      <td>6.499</td>
+    </tr>
+    <tr>
+      <td>Jakob Poeltl</td>
+      <td>C</td>
+      <td>1</td>
+      <td>1.345</td>
+      <td>15.446</td>
+      <td>2.914</td>
+      <td>3.572</td>
+      <td>6.548</td>
+    </tr>
+    <tr>
+      <td>Marvin Bagley III</td>
+      <td>PF</td>
+      <td>1</td>
+      <td>1.371</td>
+      <td>18.794</td>
+      <td>2.548</td>
+      <td>4.496</td>
+      <td>6.475</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Casi di confine: un margine piccolo non è una probabilità</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Player</th>
+      <th>Pos</th>
+      <th>cluster</th>
+      <th>distance_to_centroid</th>
+      <th>second_cluster</th>
+      <th>second_distance</th>
+      <th>distance_margin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Keegan Murray</td>
+      <td>PF</td>
+      <td>0</td>
+      <td>2.585</td>
+      <td>1</td>
+      <td>2.615</td>
+      <td>0.030</td>
+    </tr>
+    <tr>
+      <td>Jaylin Williams</td>
+      <td>PF</td>
+      <td>1</td>
+      <td>3.221</td>
+      <td>0</td>
+      <td>3.254</td>
+      <td>0.033</td>
+    </tr>
+    <tr>
+      <td>Kyle Anderson</td>
+      <td>SF</td>
+      <td>0</td>
+      <td>3.153</td>
+      <td>1</td>
+      <td>3.195</td>
+      <td>0.042</td>
+    </tr>
+    <tr>
+      <td>Zion Williamson</td>
+      <td>PF</td>
+      <td>0</td>
+      <td>3.096</td>
+      <td>1</td>
+      <td>3.169</td>
+      <td>0.073</td>
+    </tr>
+    <tr>
+      <td>Kristaps Porziņģis</td>
+      <td>C</td>
+      <td>0</td>
+      <td>3.044</td>
+      <td>1</td>
+      <td>3.128</td>
+      <td>0.084</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Esempi sensibili alla rappresentazione (ordinati per margine A)</h2><div class='scroll'><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Player</th>
+      <th>Pos</th>
+      <th>cluster_A_k2</th>
+      <th>cluster_B_k2</th>
+      <th>cluster_B_aligned_k2</th>
+      <th>PTS36</th>
+      <th>TOV36</th>
+      <th>3PAr</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Jaylin Williams</td>
+      <td>PF</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>13.222</td>
+      <td>1.889</td>
+      <td>0.727</td>
+    </tr>
+    <tr>
+      <td>Zion Williamson</td>
+      <td>PF</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>25.460</td>
+      <td>2.464</td>
+      <td>0.005</td>
+    </tr>
+    <tr>
+      <td>Kristaps Porziņģis</td>
+      <td>C</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>24.952</td>
+      <td>1.919</td>
+      <td>0.412</td>
+    </tr>
+    <tr>
+      <td>Al Horford</td>
+      <td>C</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>13.820</td>
+      <td>1.560</td>
+      <td>0.633</td>
+    </tr>
+    <tr>
+      <td>John Konchar</td>
+      <td>SG</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>8.007</td>
+      <td>1.130</td>
+      <td>0.497</td>
+    </tr>
+    <tr>
+      <td>Hugo González</td>
+      <td>SF</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>9.598</td>
+      <td>1.262</td>
+      <td>0.472</td>
+    </tr>
+    <tr>
+      <td>Tristan Vukcevic</td>
+      <td>C</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>23.660</td>
+      <td>3.326</td>
+      <td>0.454</td>
+    </tr>
+    <tr>
+      <td>Nae'Qwan Tomlin</td>
+      <td>PF</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>13.410</td>
+      <td>1.040</td>
+      <td>0.366</td>
+    </tr>
+    <tr>
+      <td>Matas Buzelis</td>
+      <td>PF</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>20.050</td>
+      <td>2.546</td>
+      <td>0.514</td>
+    </tr>
+    <tr>
+      <td>Jaren Jackson Jr.</td>
+      <td>C</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>23.051</td>
+      <td>2.649</td>
+      <td>0.327</td>
+    </tr>
+    <tr>
+      <td>Jarred Vanderbilt</td>
+      <td>PF</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>9.191</td>
+      <td>1.787</td>
+      <td>0.412</td>
+    </tr>
+    <tr>
+      <td>Noah Penda</td>
+      <td>SF</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>10.795</td>
+      <td>1.997</td>
+      <td>0.458</td>
+    </tr>
+  </tbody>
+</table></div>
+<h2>Figure per la presentazione</h2><p>PNG a 300 dpi e SVG vettoriali. Tutti i valori provengono dai CSV esportati.</p>
+<figure><a href='figures/01_campione.svg'><img loading='lazy' src='figures/01_campione.png' alt='Dal CSV al campione di analisi'></a><figcaption><strong>Dal CSV al campione di analisi.</strong> Soglia principale: almeno 20 partite e 500 minuti. I totali stagionali sostituiscono gli stint di squadra. <a href='figures/01_campione.svg'>SVG</a> · <a href='figures/01_campione.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/02a_esempio_scala.svg'><img loading='lazy' src='figures/02a_esempio_scala.png' alt='La scala può cambiare il vicino più prossimo'></a><figcaption><strong>La scala può cambiare il vicino più prossimo.</strong> Quattro giocatori inventati. Le distanze sono euclidee; ogni pannello mantiene la stessa unità sui propri due assi. <a href='figures/02a_esempio_scala.svg'>SVG</a> · <a href='figures/02a_esempio_scala.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/02b_distribuzioni_A.svg'><img loading='lazy' src='figures/02b_distribuzioni_A.png' alt='Rappresentazione A: distribuzioni prima e dopo il filtro'></a><figcaption><strong>Rappresentazione A: distribuzioni prima e dopo il filtro.</strong> Nessun outlier eliminato. Le scatole indicano quartili e mediana; i punti esterni ai baffi restano nell&#x27;analisi. <a href='figures/02b_distribuzioni_A.svg'>SVG</a> · <a href='figures/02b_distribuzioni_A.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/03_correlazioni_A.svg'><img loading='lazy' src='figures/03_correlazioni_A.png' alt='Rappresentazione A: relazioni tra le caratteristiche'></a><figcaption><strong>Rappresentazione A: relazioni tra le caratteristiche.</strong>  <a href='figures/03_correlazioni_A.svg'>SVG</a> · <a href='figures/03_correlazioni_A.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/02b_distribuzioni_B.svg'><img loading='lazy' src='figures/02b_distribuzioni_B.png' alt='Rappresentazione B: distribuzioni prima e dopo il filtro'></a><figcaption><strong>Rappresentazione B: distribuzioni prima e dopo il filtro.</strong> Nessun outlier eliminato. Le scatole indicano quartili e mediana; i punti esterni ai baffi restano nell&#x27;analisi. <a href='figures/02b_distribuzioni_B.svg'>SVG</a> · <a href='figures/02b_distribuzioni_B.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/03_correlazioni_B.svg'><img loading='lazy' src='figures/03_correlazioni_B.png' alt='Rappresentazione B: relazioni tra le caratteristiche'></a><figcaption><strong>Rappresentazione B: relazioni tra le caratteristiche.</strong>  <a href='figures/03_correlazioni_B.svg'>SVG</a> · <a href='figures/03_correlazioni_B.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/02c_minuti_tentativi.svg'><img loading='lazy' src='figures/02c_minuti_tentativi.png' alt='Totali, frequenze e quantità di osservazioni'></a><figcaption><strong>Totali, frequenze e quantità di osservazioni.</strong> Primi due pannelli: tutti i giocatori stagionali; terzo: campione principale. Il per-36 non controlla ritmo o possessi. <a href='figures/02c_minuti_tentativi.svg'>SVG</a> · <a href='figures/02c_minuti_tentativi.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/04_scelta_k.svg'><img loading='lazy' src='figures/04_scelta_k.png' alt='Scelta interna di K: separazione, compattezza e numerosità'></a><figcaption><strong>Scelta interna di K: separazione, compattezza e numerosità.</strong> La scelta non usa Pos. Le dimensioni complete dei cluster per ogni K sono in metrics_by_k.csv. <a href='figures/04_scelta_k.svg'>SVG</a> · <a href='figures/04_scelta_k.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/05_centroidi_A_k2.svg'><img loading='lazy' src='figures/05_centroidi_A_k2.png' alt='Profili A, K=2: caratteristiche dei centroidi'></a><figcaption><strong>Profili A, K=2: caratteristiche dei centroidi.</strong> Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore. <a href='figures/05_centroidi_A_k2.svg'>SVG</a> · <a href='figures/05_centroidi_A_k2.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/06_pca_A_k2.svg'><img loading='lazy' src='figures/06_pca_A_k2.png' alt='PCA di A, K=2: una proiezione, due letture'></a><figcaption><strong>PCA di A, K=2: una proiezione, due letture.</strong> Varianza spiegata totale: 61.3%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi. <a href='figures/06_pca_A_k2.svg'>SVG</a> · <a href='figures/06_pca_A_k2.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/07_cluster_ruoli_A_k2.svg'><img loading='lazy' src='figures/07_cluster_ruoli_A_k2.png' alt='Profili A, K=2: composizione e dispersione dei ruoli'></a><figcaption><strong>Profili A, K=2: composizione e dispersione dei ruoli.</strong> Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV. <a href='figures/07_cluster_ruoli_A_k2.svg'>SVG</a> · <a href='figures/07_cluster_ruoli_A_k2.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/05_centroidi_A_k5.svg'><img loading='lazy' src='figures/05_centroidi_A_k5.png' alt='Profili A, K=5: caratteristiche dei centroidi'></a><figcaption><strong>Profili A, K=5: caratteristiche dei centroidi.</strong> Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore. <a href='figures/05_centroidi_A_k5.svg'>SVG</a> · <a href='figures/05_centroidi_A_k5.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/06_pca_A_k5.svg'><img loading='lazy' src='figures/06_pca_A_k5.png' alt='PCA di A, K=5: una proiezione, due letture'></a><figcaption><strong>PCA di A, K=5: una proiezione, due letture.</strong> Varianza spiegata totale: 61.3%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi. <a href='figures/06_pca_A_k5.svg'>SVG</a> · <a href='figures/06_pca_A_k5.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/07_cluster_ruoli_A_k5.svg'><img loading='lazy' src='figures/07_cluster_ruoli_A_k5.png' alt='Profili A, K=5: composizione e dispersione dei ruoli'></a><figcaption><strong>Profili A, K=5: composizione e dispersione dei ruoli.</strong> Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV. <a href='figures/07_cluster_ruoli_A_k5.svg'>SVG</a> · <a href='figures/07_cluster_ruoli_A_k5.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/05_centroidi_B_k2.svg'><img loading='lazy' src='figures/05_centroidi_B_k2.png' alt='Profili B, K=2: caratteristiche dei centroidi'></a><figcaption><strong>Profili B, K=2: caratteristiche dei centroidi.</strong> Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore. <a href='figures/05_centroidi_B_k2.svg'>SVG</a> · <a href='figures/05_centroidi_B_k2.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/06_pca_B_k2.svg'><img loading='lazy' src='figures/06_pca_B_k2.png' alt='PCA di B, K=2: una proiezione, due letture'></a><figcaption><strong>PCA di B, K=2: una proiezione, due letture.</strong> Varianza spiegata totale: 66.7%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi. <a href='figures/06_pca_B_k2.svg'>SVG</a> · <a href='figures/06_pca_B_k2.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/07_cluster_ruoli_B_k2.svg'><img loading='lazy' src='figures/07_cluster_ruoli_B_k2.png' alt='Profili B, K=2: composizione e dispersione dei ruoli'></a><figcaption><strong>Profili B, K=2: composizione e dispersione dei ruoli.</strong> Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV. <a href='figures/07_cluster_ruoli_B_k2.svg'>SVG</a> · <a href='figures/07_cluster_ruoli_B_k2.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/05_centroidi_B_k5.svg'><img loading='lazy' src='figures/05_centroidi_B_k5.png' alt='Profili B, K=5: caratteristiche dei centroidi'></a><figcaption><strong>Profili B, K=5: caratteristiche dei centroidi.</strong> Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore. <a href='figures/05_centroidi_B_k5.svg'>SVG</a> · <a href='figures/05_centroidi_B_k5.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/06_pca_B_k5.svg'><img loading='lazy' src='figures/06_pca_B_k5.png' alt='PCA di B, K=5: una proiezione, due letture'></a><figcaption><strong>PCA di B, K=5: una proiezione, due letture.</strong> Varianza spiegata totale: 66.7%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi. <a href='figures/06_pca_B_k5.svg'>SVG</a> · <a href='figures/06_pca_B_k5.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/07_cluster_ruoli_B_k5.svg'><img loading='lazy' src='figures/07_cluster_ruoli_B_k5.png' alt='Profili B, K=5: composizione e dispersione dei ruoli'></a><figcaption><strong>Profili B, K=5: composizione e dispersione dei ruoli.</strong> Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV. <a href='figures/07_cluster_ruoli_B_k5.svg'>SVG</a> · <a href='figures/07_cluster_ruoli_B_k5.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/08_robustezza_AB.svg'><img loading='lazy' src='figures/08_robustezza_AB.png' alt='Ripetibilità del modello e sensibilità alla rappresentazione'></a><figcaption><strong>Ripetibilità del modello e sensibilità alla rappresentazione.</strong> I percentili descrivono le repliche, non intervalli di confidenza. I numeri dei cluster sono arbitrari; l&#x27;ARI non richiede di allinearli. <a href='figures/08_robustezza_AB.svg'>SVG</a> · <a href='figures/08_robustezza_AB.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/09_riferimento_rimescolato.svg'><img loading='lazy' src='figures/09_riferimento_rimescolato.png' alt='Separazione osservata e riferimento a marginali preservate'></a><figcaption><strong>Separazione osservata e riferimento a marginali preservate.</strong> 100 repliche; stessa griglia e stessi parametri K-means. Il controllo non dimostra l&#x27;esistenza di categorie naturali. <a href='figures/09_riferimento_rimescolato.svg'>SVG</a> · <a href='figures/09_riferimento_rimescolato.png'>PNG</a></figcaption></figure>
+<figure><a href='figures/10_giocatori_rappresentativi.svg'><img loading='lazy' src='figures/10_giocatori_rappresentativi.png' alt='Tre giocatori vicini a ogni centroide · A, K=2'></a><figcaption><strong>Tre giocatori vicini a ogni centroide · A, K=2.</strong> Selezione per distanza nello spazio completo standardizzato. Le distanze non sono probabilità; nomi, ruoli e altre caratteristiche sono nelle tabelle. <a href='figures/10_giocatori_rappresentativi.svg'>SVG</a> · <a href='figures/10_giocatori_rappresentativi.png'>PNG</a></figcaption></figure>
+<h2>Limiti</h2><p>Una sola stagione e una selezione per minuti/partite. Il per-36 non controlla ritmo, possessi, utilizzo, compagni o tattica. STL e BLK non esauriscono la difesa. Pos è un&#x27;etichetta della fonte. K-means favorisce gruppi compatti ed è sensibile a scala ed estremi. Le silhouette di geometrie diverse non sono direttamente in competizione. B non ha un proprio controllo rimescolato: il risultato di A non si estende automaticamente a B. Nessuna conclusione causale o predittiva.</p>
+<h2>Riproducibilità e fonti</h2><p>Dati, configurazione, versioni effettive, seed, hash e tempi: <a href='run_manifest.json'>run_manifest.json</a>. Controlli: <a href='audit.json'>audit.json</a>. Assegnazioni: <a href='tables/players_with_clusters.csv'>players_with_clusters.csv</a>. Scelta K: <a href='k_selection.json'>k_selection.json</a>.</p><p><a href='https://www.basketball-reference.com/leagues/NBA_2026_totals.html'>Basketball-Reference, totals_stats 2025/26</a>; copia locale del 30 novembre 2026. Metodi e parametri: <a href='https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html'>KMeans</a>, <a href='https://scikit-learn.org/stable/modules/generated/sklearn.metrics.adjusted_rand_score.html'>ARI</a>, <a href='https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.RobustScaler.html'>RobustScaler</a>.</p><p class='muted'>Supporto dell'AI: progettazione, implementazione e verifica tecnica del codice. Prima della discussione, il gruppo deve comprendere formule, controlli e limiti e dichiarare il supporto ricevuto.</p></main></html>

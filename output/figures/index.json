@@ -1,0 +1,117 @@
+[
+  {
+    "name": "01_campione",
+    "title": "Dal CSV al campione di analisi",
+    "note": "Soglia principale: almeno 20 partite e 500 minuti. I totali stagionali sostituiscono gli stint di squadra."
+  },
+  {
+    "name": "02a_esempio_scala",
+    "title": "La scala può cambiare il vicino più prossimo",
+    "note": "Quattro giocatori inventati. Le distanze sono euclidee; ogni pannello mantiene la stessa unità sui propri due assi."
+  },
+  {
+    "name": "02b_distribuzioni_A",
+    "title": "Rappresentazione A: distribuzioni prima e dopo il filtro",
+    "note": "Nessun outlier eliminato. Le scatole indicano quartili e mediana; i punti esterni ai baffi restano nell'analisi."
+  },
+  {
+    "name": "03_correlazioni_A",
+    "title": "Rappresentazione A: relazioni tra le caratteristiche",
+    "note": ""
+  },
+  {
+    "name": "02b_distribuzioni_B",
+    "title": "Rappresentazione B: distribuzioni prima e dopo il filtro",
+    "note": "Nessun outlier eliminato. Le scatole indicano quartili e mediana; i punti esterni ai baffi restano nell'analisi."
+  },
+  {
+    "name": "03_correlazioni_B",
+    "title": "Rappresentazione B: relazioni tra le caratteristiche",
+    "note": ""
+  },
+  {
+    "name": "02c_minuti_tentativi",
+    "title": "Totali, frequenze e quantità di osservazioni",
+    "note": "Primi due pannelli: tutti i giocatori stagionali; terzo: campione principale. Il per-36 non controlla ritmo o possessi."
+  },
+  {
+    "name": "04_scelta_k",
+    "title": "Scelta interna di K: separazione, compattezza e numerosità",
+    "note": "La scelta non usa Pos. Le dimensioni complete dei cluster per ogni K sono in metrics_by_k.csv."
+  },
+  {
+    "name": "05_centroidi_A_k2",
+    "title": "Profili A, K=2: caratteristiche dei centroidi",
+    "note": "Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore."
+  },
+  {
+    "name": "06_pca_A_k2",
+    "title": "PCA di A, K=2: una proiezione, due letture",
+    "note": "Varianza spiegata totale: 61.3%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi."
+  },
+  {
+    "name": "07_cluster_ruoli_A_k2",
+    "title": "Profili A, K=2: composizione e dispersione dei ruoli",
+    "note": "Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV."
+  },
+  {
+    "name": "05_centroidi_A_k5",
+    "title": "Profili A, K=5: caratteristiche dei centroidi",
+    "note": "Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore."
+  },
+  {
+    "name": "06_pca_A_k5",
+    "title": "PCA di A, K=5: una proiezione, due letture",
+    "note": "Varianza spiegata totale: 61.3%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi."
+  },
+  {
+    "name": "07_cluster_ruoli_A_k5",
+    "title": "Profili A, K=5: composizione e dispersione dei ruoli",
+    "note": "Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV."
+  },
+  {
+    "name": "05_centroidi_B_k2",
+    "title": "Profili B, K=2: caratteristiche dei centroidi",
+    "note": "Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore."
+  },
+  {
+    "name": "06_pca_B_k2",
+    "title": "PCA di B, K=2: una proiezione, due letture",
+    "note": "Varianza spiegata totale: 66.7%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi."
+  },
+  {
+    "name": "07_cluster_ruoli_B_k2",
+    "title": "Profili B, K=2: composizione e dispersione dei ruoli",
+    "note": "Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV."
+  },
+  {
+    "name": "05_centroidi_B_k5",
+    "title": "Profili B, K=5: caratteristiche dei centroidi",
+    "note": "Scala cromatica identica fra tutti i confronti. Positivo = sopra la media della caratteristica; non indica un giocatore migliore."
+  },
+  {
+    "name": "06_pca_B_k5",
+    "title": "PCA di B, K=5: una proiezione, due letture",
+    "note": "Varianza spiegata totale: 66.7%. Identiche coordinate nei due pannelli; clustering nello spazio completo. Gli assi A/B sono diversi."
+  },
+  {
+    "name": "07_cluster_ruoli_B_k5",
+    "title": "Profili B, K=5: composizione e dispersione dei ruoli",
+    "note": "Sinistra: ogni riga somma al 100%. Destra: ogni colonna somma al 100%. Conteggi assoluti disponibili nelle tabelle CSV."
+  },
+  {
+    "name": "08_robustezza_AB",
+    "title": "Ripetibilità del modello e sensibilità alla rappresentazione",
+    "note": "I percentili descrivono le repliche, non intervalli di confidenza. I numeri dei cluster sono arbitrari; l'ARI non richiede di allinearli."
+  },
+  {
+    "name": "09_riferimento_rimescolato",
+    "title": "Separazione osservata e riferimento a marginali preservate",
+    "note": "100 repliche; stessa griglia e stessi parametri K-means. Il controllo non dimostra l'esistenza di categorie naturali."
+  },
+  {
+    "name": "10_giocatori_rappresentativi",
+    "title": "Tre giocatori vicini a ogni centroide · A, K=2",
+    "note": "Selezione per distanza nello spazio completo standardizzato. Le distanze non sono probabilità; nomi, ruoli e altre caratteristiche sono nelle tabelle."
+  }
+]

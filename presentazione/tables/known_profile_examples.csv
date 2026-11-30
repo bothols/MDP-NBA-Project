@@ -1,0 +1,6 @@
+﻿player_id,Player,position,cluster,profile_name,silhouette,distance_margin,selection
+carusal01,Alex Caruso,SG,0,Recuperi e punti contenuti,0.317507491432,1.61604591851,caso_noto_illustrativo
+doncilu01,Luka Dončić,PG,1,Creazione offensiva,0.254381910338,1.81306693218,caso_noto_illustrativo
+goberru01,Rudy Gobert,C,2,Rimbalzi e stoppate,0.372034965064,2.54298560989,caso_noto_illustrativo
+thompkl01,Klay Thompson,SF,3,Frequenza del tiro da tre,0.268416859314,1.05671909824,caso_noto_illustrativo
+townska01,Karl-Anthony Towns,C,4,Rimbalzo difensivo,0.131074565092,0.379045180601,caso_noto_illustrativo

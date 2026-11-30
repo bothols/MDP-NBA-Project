@@ -1,0 +1,7 @@
+﻿check,representation,value,k,n,n_common,ari,changed_after_alignment,silhouette_in_own_geometry
+minutes,A,300,2,422,377,0.897911225775,9,
+minutes,B,300,2,422,377,1,0,
+minutes,A,750,2,333,333,0.873719602784,10,
+minutes,B,750,2,333,333,0.931909164053,5,
+scale,A,robust,2,377,377,0.835000262074,15,0.303010108004
+scale,A,none,2,377,377,-0.0335376901822,172,0.365453677842

@@ -1,0 +1,12 @@
+{
+  "source_url": "https://www.basketball-reference.com/leagues/NBA_2026_totals.html",
+  "retrieved_date": "2026-11-30",
+  "season": "2025-26",
+  "season_type": "Regular Season",
+  "html_table_id": "totals_stats",
+  "id_column": "Player-additional",
+  "id_origin": "data-append-csv attribute of name_display cell",
+  "csv": "players_2025_26_totals.csv",
+  "original_csv": "NBA_2025_26_totali_BasketballReference.csv",
+  "sha256": "e4e5dc9aee64ed3e3bfedbbcbbb1f6063e16e26412e7382dd56cbe15c67b9920"
+}

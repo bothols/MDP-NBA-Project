@@ -1,0 +1,19 @@
+{
+  "selected_k": 2,
+  "best_silhouette_k": 2,
+  "shortlist": [
+    2,
+    3,
+    5
+  ],
+  "eligible_by_rule": [
+    2
+  ],
+  "seed_pair_median_ari": {
+    "2": 0.9883209116227765,
+    "3": 1.0,
+    "5": 0.9281362691200111
+  },
+  "rule": "Tra migliore silhouette, miglior vicino e K=5: K minimo entro 0.02 dal massimo, ARI mediano fra seed >=0.90 e tutti i gruppi >=10. In assenza: massimo silhouette, con limiti espliciti. Pos non viene consultata.",
+  "fallback_used": false
+}
