@@ -32,8 +32,17 @@ Dončić–LeBron e Curry–Brunson.
 ## Come usarlo
 
 Il notebook contiene già i risultati: si può leggere direttamente su GitHub.
-Per eseguirlo, usare Python 3.13, installare le dipendenze con
-`pip install -r requirements.txt` e aprirlo con Jupyter.
+Per eseguirlo, usare Python 3.13 e installare le librerie dalla cartella del progetto:
+
+```bash
+python -m pip install numpy==2.5.5 pandas==3.1.1 scikit-learn==1.9.1 matplotlib==3.11.2 jupyterlab==4.6.6
+```
+
+Aprire poi il notebook con Jupyter:
+
+```bash
+python -m jupyterlab NBA_notebook_progetto_PMP.ipynb
+```
 L'analisi è scritta direttamente nel notebook; le immagini sono già esportate.
 Le verifiche di stabilità, sensibilità alle variabili e confronto con dati permutati
 sono lette dai CSV dell’esecuzione completa; il notebook non ripete le relative repliche.
