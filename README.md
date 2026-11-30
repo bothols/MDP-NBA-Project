@@ -20,6 +20,9 @@ Il campione comprende **377 giocatori**. Il risultato principale distingue
 **due gruppi ampi**; una lettura a **cinque profili** mostra più dettagli.
 I profili non coincidono perfettamente con i cinque ruoli del basket.
 
+Il notebook mostra prima i grafici generali: composizione per ruolo, distribuzioni
+delle otto statistiche e confronto complessivo dei cinque profili.
+
 ![Jokić e Gobert: stesso ruolo, profili diversi](images/confronto_jokic_gobert.png)
 
 Nel notebook trovi un esempio per ogni profilo e per ogni ruolo: Curry,
