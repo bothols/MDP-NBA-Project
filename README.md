@@ -37,8 +37,7 @@ Il percorso è sintetico e non ripete tutti i controlli dell'analisi tecnica com
 ## Fonti e limiti
 
 Statistiche: [Basketball-Reference, regular season 2025/26](https://www.basketball-reference.com/leagues/NBA_2026_totals.html),
-copia del 30 novembre 2026. Foto NBA.com: [fonti](images/fonti_foto.csv);
-le maglie possono riferirsi a stagioni successive. I gruppi descrivono frequenze,
+copia del 30 novembre 2026. I gruppi descrivono frequenze,
 non classifiche di bravura; una sola stagione non rappresenta tutta la carriera.
 
 Supporto di Codex alla scrittura e alla verifica del codice. Il gruppo mantiene
