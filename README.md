@@ -35,7 +35,8 @@ Il notebook contiene già i risultati: si può leggere direttamente su GitHub.
 Per eseguirlo, usare Python 3.13, installare le dipendenze con
 `pip install -r requirements.txt` e aprirlo con Jupyter.
 L'analisi è scritta direttamente nel notebook; le immagini sono già esportate.
-Il percorso è sintetico e non ripete tutti i controlli dell'analisi tecnica completa.
+Le verifiche di stabilità, sensibilità alle variabili e confronto con dati permutati
+sono lette dai CSV dell’esecuzione completa; il notebook non ripete le relative repliche.
 
 ## Fonti e limiti
 
