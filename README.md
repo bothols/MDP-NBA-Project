@@ -11,8 +11,13 @@ da punti, assist, rimbalzi, recuperi, stoppate, palle perse e tentativi da tre.
 ```text
 NBA_notebook_progetto_PMP.ipynb   analisi, spiegazioni e grafici
 data/                           dataset e profili ottenuti
-images/                         grafici con i giocatori
+images/                         grafici e tabelle della presentazione
+images/approfondimenti/         figure per l’analisi aggiuntiva
 ```
+
+I grafici principali sono estratti dalle slide 3 e 6–21 di *Quanto conta il ruolo
+in NBA?*. Nel notebook seguono lo stesso ordine della presentazione. I grafici
+aggiuntivi sono in [Approfondimenti](images/approfondimenti).
 
 ## Risultati
 
