@@ -21,5 +21,3 @@ python -m jupyterlab NBA_notebook_progetto_PMP.ipynb
 Esegui tutte le celle per ricalcolare i risultati e rigenerare i PNG in `images/`.
 
 Dati della regular season, copia del 30 novembre 2026. [Basketball-Reference](https://www.basketball-reference.com/leagues/NBA_2026_totals.html)
-
-Codex ha supportato la scrittura e la verifica del codice.
