@@ -10,12 +10,14 @@ da punti, assist, rimbalzi, recuperi, stoppate, palle perse e tentativi da tre.
 
 ```text
 NBA_notebook_progetto_PMP.ipynb   analisi, spiegazioni e grafici
+grafici.py                      funzioni Python che disegnano le figure
 data/                           dataset e profili ottenuti
-images/                         grafici e tabelle della presentazione
+images/                         grafici e tabelle esportati dal notebook
 ```
 
-I grafici seguono l’ordine della presentazione e mantengono le scale, le unità
-e le legende delle slide 3 e 6–21.
+Il notebook genera le figure con Matplotlib a partire dai dati dell’analisi.
+I grafici seguono l’ordine della presentazione e riprendono colori, scale,
+unità e legende delle slide 3 e 6–21.
 
 ## Risultati
 
@@ -49,7 +51,7 @@ Il notebook contiene già i risultati: si può leggere direttamente su GitHub.
 Per eseguirlo, usare Python 3.13 e installare le librerie dalla cartella del progetto:
 
 ```bash
-python -m pip install numpy==2.5.5 pandas==3.1.1 scikit-learn==1.9.1 jupyterlab==4.6.6
+python -m pip install numpy==2.5.5 pandas==3.1.1 scikit-learn==1.9.1 matplotlib==3.11.2 jupyterlab==4.6.6
 ```
 
 Aprire poi il notebook con Jupyter:
@@ -58,7 +60,8 @@ Aprire poi il notebook con Jupyter:
 python -m jupyterlab NBA_notebook_progetto_PMP.ipynb
 ```
 Il notebook ricostruisce il campione, verifica le assegnazioni pubblicate e
-riesegue K-means sulle 100 repliche a K=2 e K=5. I grafici sono già esportati.
+riesegue K-means sulle 100 repliche a K=2 e K=5. L’esecuzione mostra le figure
+nel notebook e aggiorna i PNG nella cartella `images/`.
 
 ## Fonti e limiti
 
