@@ -12,12 +12,10 @@ da punti, assist, rimbalzi, recuperi, stoppate, palle perse e tentativi da tre.
 NBA_notebook_progetto_PMP.ipynb   analisi, spiegazioni e grafici
 data/                           dataset e profili ottenuti
 images/                         grafici e tabelle della presentazione
-images/approfondimenti/         figure per l’analisi aggiuntiva
 ```
 
-I grafici principali sono estratti dalle slide 3 e 6–21 di *Quanto conta il ruolo
-in NBA?*. Nel notebook seguono lo stesso ordine della presentazione. I grafici
-aggiuntivi sono in [Approfondimenti](images/approfondimenti).
+I grafici seguono l’ordine della presentazione e mantengono le scale, le unità
+e le legende delle slide 3 e 6–21.
 
 ## Risultati
 
@@ -44,9 +42,6 @@ allo stesso K. Il confronto con il miglior rimescolamento dà **0,292 contro
 | [`giocatori_nba_2025_26.csv`](data/giocatori_nba_2025_26.csv) | Copia dei totali originali, 734 righe prima della preparazione |
 | [`profili_giocatori.csv`](data/profili_giocatori.csv) | 377 giocatori, otto tassi per 36 minuti, ruoli e profili a K=5 |
 | [`permutazioni_k2_k5.csv`](data/permutazioni_k2_k5.csv) | Silhouette di ciascuna delle 100 repliche, per K=2 e K=5 |
-| [`riferimento_permutazioni.csv`](data/riferimento_permutazioni.csv) | Silhouette massima su K=2–10 per ciascuna replica |
-| [`stabilita_sottocampioni.csv`](data/stabilita_sottocampioni.csv) | Stabilità a K=2 sui sottocampioni |
-| [`confronto_rappresentazioni.csv`](data/confronto_rappresentazioni.csv) | Sensibilità alla scelta delle variabili |
 
 ## Come usarlo
 
@@ -54,7 +49,7 @@ Il notebook contiene già i risultati: si può leggere direttamente su GitHub.
 Per eseguirlo, usare Python 3.13 e installare le librerie dalla cartella del progetto:
 
 ```bash
-python -m pip install numpy==2.5.5 pandas==3.1.1 scikit-learn==1.9.1 matplotlib==3.11.2 jupyterlab==4.6.6
+python -m pip install numpy==2.5.5 pandas==3.1.1 scikit-learn==1.9.1 jupyterlab==4.6.6
 ```
 
 Aprire poi il notebook con Jupyter:
@@ -64,8 +59,6 @@ python -m jupyterlab NBA_notebook_progetto_PMP.ipynb
 ```
 Il notebook ricostruisce il campione, verifica le assegnazioni pubblicate e
 riesegue K-means sulle 100 repliche a K=2 e K=5. I grafici sono già esportati.
-Gli approfondimenti sulla stabilità, sulla sensibilità e sui massimi nella griglia
-usano i CSV dell’esecuzione completa.
 
 ## Fonti e limiti
 
