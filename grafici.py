@@ -18,7 +18,7 @@ GRIGLIA_CHIARO = '#DCE3EF'
 RUOLI = ('PG', 'SG', 'SF', 'PF', 'C')
 COLORI_RUOLI = ('#576EF7', '#63A5F3', '#60CABC', '#F3B362', '#EF6B83')
 PROFILI_BREVI = ('Recuperi', 'Creazione offensiva', 'Rimbalzi e stoppate',
-                 'Tiro da tre', 'Rimbalzo difensivo')
+                 'Tiro da tre', 'Ali e lunghi polivalenti')
 COLORI_PCA = ('#77A6FF', '#FF7182', '#63DBD4', '#BEA1FF', '#F8C670')
 COLORI_PROFILI = (
     ('#235BC5', '#C5D7F7', (0, 4)),
@@ -103,8 +103,8 @@ def due_gruppi(indici, conteggi):
 
 def cinque_profili(nomi, conteggi):
     descrizioni = ('Più recuperi e meno punti della media', 'Più assist, punti e palle perse',
-                   'Più rimbalzi e stoppate, pochi tentativi da tre', 'Più tentativi da tre e meno rimbalzi',
-                   'Soprattutto rimbalzi difensivi sopra la media')
+                   'Più rimbalzi e stoppate, pochi tentativi da tre', 'Più tiri da tre, sotto la media nel resto',
+                   'Rimb. difensivi, stoppate, punti e tiri da tre sopra la media')
     figura, ax = assi((10.5, 3.6), fondo=CHIARO, scuro=False, griglia=None)
     ax.set(xlim=(0, 1), ylim=(6, 0))
     ax.set_axis_off()
@@ -242,16 +242,16 @@ def profilo_wembanyama(percentili):
     return figura
 
 
-def riferimento_permutazioni(verifica):
+def riferimento_simulazioni(verifica):
     figura, ax = assi((8, 3.85), fondo=BLU_NOTTE)
     x = np.arange(len(verifica))
     for colonna, label, spostamento, colore in (
         ('Silhouette reale', 'Dati reali', -0.18, '#6D9CFF'),
-        ('Migliore rimescolamento', 'Migliore dei 100 rimescolamenti', 0.18, '#9AAEC9'),
+        ('Massimo simulato', 'Massimo simulato', 0.18, '#9AAEC9'),
     ):
         barre = ax.bar(x + spostamento, verifica[colonna], 0.36, label=label, color=colore)
         etichette_barre(ax, barre, 3, colore='white', peso='bold')
-    ax.set(xticks=x, xticklabels=[f'K = {k}' for k in verifica.index], ylim=(0, 0.32),
+    ax.set(xticks=x, xticklabels=[f'K = {k}' for k in verifica.index], ylim=(0, 0.35),
            yticks=[0, 0.1, 0.2, 0.3], ylabel='Silhouette media', xlabel='Numero di gruppi (K)')
     ax.yaxis.set_major_formatter(FuncFormatter(lambda valore, _: decimale(valore)))
     legenda(ax, 2)

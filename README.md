@@ -3,11 +3,16 @@
 **Alberto Bottelli e Tommaso Colombo · Principi e modelli della percezione**
 
 Il progetto confronta i ruoli NBA con gruppi ottenuti tramite K-means su otto
-statistiche per 36 minuti di **377 giocatori** della stagione 2025/26. La soluzione
-con due gruppi ha la silhouette più alta. Con cinque profili emergono somiglianze
-tra giocatori di ruoli diversi.
+statistiche per 36 minuti di **377 giocatori** della stagione 2025/26.
 
-**[Apri il notebook](NBA_notebook_progetto_PMP.ipynb)** · [Dati](data/) · [Grafici](images/)
+- **K = 2** raggiunge la silhouette più alta da K = 2 a K = 10. Nel confronto
+  con 100 campioni simulati che riproducono le correlazioni osservate, la
+  silhouette reale è **0,292** e il massimo simulato è **0,232**.
+- **K = 5** è una scelta descrittiva per confrontare i profili con i cinque
+  ruoli. La silhouette reale (**0,178**) è vicina al massimo simulato
+  (**0,174**). L’Adjusted Rand Index tra ruoli e profili è **0,213**.
+
+**[Apri il notebook](NBA_notebook_progetto_PMP.ipynb)** · [Dati](data/) · [Grafici](images/) · [Confronto con le simulazioni](images/riferimento_simulazioni.png)
 
 ## Esecuzione
 
