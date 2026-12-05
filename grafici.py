@@ -104,7 +104,7 @@ def due_gruppi(indici, conteggi):
 def cinque_profili(nomi, conteggi):
     descrizioni = ('Più recuperi e meno punti della media', 'Più assist, punti e palle perse',
                    'Più rimbalzi e stoppate, pochi tentativi da tre', 'Più tiri da tre, sotto la media nel resto',
-                   'Rimb. difensivi, stoppate, punti e tiri da tre sopra la media')
+                   'Rimbalzi, stoppate, punti e tiri da tre sopra la media')
     figura, ax = assi((10.5, 3.6), fondo=CHIARO, scuro=False, griglia=None)
     ax.set(xlim=(0, 1), ylim=(6, 0))
     ax.set_axis_off()
