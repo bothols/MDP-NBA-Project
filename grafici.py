@@ -160,8 +160,8 @@ def statistiche_profilo(indici, indici_giocatore, gruppo, giocatore, *, evidenzi
 
     massimo = max(indici.max(), indici_giocatore.max())
     limite = 280 if massimo <= 260 else 40 * int(np.ceil((massimo + 35) / 40))
-    quote = [0, 100, 200] if limite <= 280 else [0, 100, *range(200, limite, 200)]
-    ax.set(ylim=(0, limite), yticks=quote, ylabel='Indice per 36 minuti\n(100 = media del campione)')
+    passo = 50 if limite <= 280 else 100
+    ax.set(ylim=(0, limite), yticks=range(0, limite, passo), ylabel='Indice (100 = media del campione)')
     ax.axhline(100, color='#566D87', linewidth=0.8, linestyle='--', zorder=1.5)
     ax.set_xticks(x, [f'{sigla}\n{nome}' for sigla, nome in zip(ABBREVIAZIONI, NOMI_STATISTICHE)])
     for sigla, etichetta in zip(ABBREVIAZIONI, ax.get_xticklabels()):
