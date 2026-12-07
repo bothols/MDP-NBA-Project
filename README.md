@@ -11,7 +11,6 @@ statistiche per 36 minuti di **377 giocatori** della stagione 2025/26.
 - **K = 5** è una scelta descrittiva per confrontare i profili con i cinque
   ruoli. La silhouette reale (circa **0,178**) è vicina al massimo simulato
   (circa **0,174**). L’Adjusted Rand Index tra ruoli e profili è **0,213**.
-  Con Ward, a parità di K, cambiano gruppo circa quattro giocatori su dieci.
 
 I massimi simulati riportati usano il **seme 0** e variano con il seme.
 

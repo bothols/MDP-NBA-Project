@@ -21,13 +21,15 @@ PROFILI_BREVI = ('Recuperi', 'Creazione offensiva', 'Rimbalzi e stoppate',
                  'Tiro da tre', 'Ali e lunghi polivalenti')
 COLORI_PCA = ('#77A6FF', '#FF7182', '#63DBD4', '#BEA1FF', '#F8C670')
 COLORI_PROFILI = (
-    ('#235BC5', '#C5D7F7', (0, 4)),
-    ('#BF3445', '#F3D0D6', (0, 1, 6)),
-    ('#087E82', '#C0E3E4', (2, 3, 5, 7)),
-    ('#6C49A9', '#DED0F3', (2, 3, 5, 7)),
-    ('#8B5D15', '#EFDFC1', (0, 3, 5)),
+    ('#235BC5', '#C5D7F7'),
+    ('#BF3445', '#F3D0D6'),
+    ('#087E82', '#C0E3E4'),
+    ('#6C49A9', '#DED0F3'),
+    ('#8B5D15', '#EFDFC1'),
 )
 ABBREVIAZIONI = ('PTS', 'AST', 'ORB', 'DRB', 'STL', 'BLK', 'TOV', '3PA')
+NOMI_STATISTICHE = ('Punti', 'Assist', 'Rimbalzi\noffensivi', 'Rimbalzi\ndifensivi',
+                    'Recuperi', 'Stoppate', 'Palle\nperse', 'Tiri da 3\ntentati')
 GLOSSARIO = ('PTS punti · AST assist · ORB/DRB rimbalzi off./dif. · STL recuperi · '
              'BLK stoppate · TOV perse · 3PA tentativi da 3')
 
@@ -147,14 +149,29 @@ def confronto_profili(indici, conteggi):
     return figura
 
 
-def statistiche_profilo(indici, gruppo):
-    figura, ax = assi((8.7, 3.8), fondo=CHIARO, scuro=False)
-    evidenza, base, attive = COLORI_PROFILI[gruppo]
-    colori = [evidenza if i in attive else base for i in range(len(indici))]
-    barre = ax.bar(ABBREVIAZIONI, indici, width=0.49, color=colori)
-    etichette_barre(ax, barre)
-    ax.set(ylim=(0, 260), yticks=range(0, 261, 50), ylabel='Indice (media = 100)', xlabel='Statistica per 36 minuti')
-    ax.text(0.5, -0.27, GLOSSARIO, transform=ax.transAxes, ha='center', color=INCHIOSTRO, fontsize=9)
+def statistiche_profilo(indici, indici_giocatore, gruppo, giocatore, *, evidenzia=(), nota=''):
+    figura, ax = assi((9, 4.25), fondo=CHIARO, scuro=False)
+    scuro, chiaro = COLORI_PROFILI[gruppo]
+    x = np.arange(len(ABBREVIAZIONI))
+    ax.bar(x, indici, width=0.64, color=chiaro, label='Media del profilo')
+    barre = ax.bar(x, indici_giocatore, width=0.384, color=scuro, edgecolor='white',
+                   linewidth=0.8, label=giocatore)
+    etichette_barre(ax, barre, colore='#184487', peso='bold')
+
+    massimo = max(indici.max(), indici_giocatore.max())
+    limite = 280 if massimo <= 260 else 40 * int(np.ceil((massimo + 35) / 40))
+    quote = [0, 100, 200] if limite <= 280 else [0, 100, *range(200, limite, 200)]
+    ax.set(ylim=(0, limite), yticks=quote, ylabel='Indice per 36 minuti\n(100 = media del campione)')
+    ax.axhline(100, color='#566D87', linewidth=0.8, linestyle='--', zorder=1.5)
+    ax.set_xticks(x, [f'{sigla}\n{nome}' for sigla, nome in zip(ABBREVIAZIONI, NOMI_STATISTICHE)])
+    for sigla, etichetta in zip(ABBREVIAZIONI, ax.get_xticklabels()):
+        if sigla in evidenzia:
+            etichetta.set(color=scuro, fontweight='bold')
+
+    ax.legend(loc='lower right', bbox_to_anchor=(1, 1.02), ncols=2, frameon=False,
+              labelcolor=INCHIOSTRO, handlelength=1.2)
+    if nota:
+        ax.set_xlabel(nota, color=scuro, fontweight='bold', labelpad=12)
     return figura
 
 
@@ -232,16 +249,6 @@ def confronto_curry_thompson(frequenze, giocatori):
     return figura
 
 
-def profilo_wembanyama(percentili):
-    figura, ax = assi((8.7, 3.8), fondo=CHIARO, scuro=False)
-    colori = ['#087E82' if i in (3, 5, 7) else '#C0E3E4' for i in range(len(percentili))]
-    barre = ax.bar(ABBREVIAZIONI, percentili, width=0.52, color=colori)
-    etichette_barre(ax, barre, peso='bold', pad=0)
-    ax.set(ylim=(0, 100), yticks=range(0, 101, 25), ylabel='Percentile (0–100)', xlabel='Statistica per 36 minuti')
-    ax.text(0.5, -0.27, GLOSSARIO, transform=ax.transAxes, ha='center', color=INCHIOSTRO, fontsize=9)
-    return figura
-
-
 def riferimento_simulazioni(verifica):
     figura, ax = assi((8, 3.85), fondo=BLU_NOTTE)
     x = np.arange(len(verifica))
@@ -252,7 +259,7 @@ def riferimento_simulazioni(verifica):
         barre = ax.bar(x + spostamento, verifica[colonna], 0.36, label=label, color=colore)
         etichette_barre(ax, barre, 3, colore='white', peso='bold')
     ax.set(xticks=x, xticklabels=[f'K = {k}' for k in verifica.index], ylim=(0, 0.35),
-           yticks=[0, 0.1, 0.2, 0.3], ylabel='Silhouette media', xlabel='Numero di gruppi (K)')
+           yticks=[0, 0.1, 0.2, 0.3], ylabel='Punteggio di silhouette', xlabel='Numero di gruppi (K)')
     ax.yaxis.set_major_formatter(FuncFormatter(lambda valore, _: decimale(valore)))
     legenda(ax, 2)
     return figura
