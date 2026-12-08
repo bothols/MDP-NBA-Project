@@ -5,16 +5,12 @@
 Il progetto confronta i ruoli NBA con gruppi ottenuti tramite K-means su otto
 statistiche per 36 minuti di **377 giocatori** della stagione 2025/26.
 
-- **K = 2** raggiunge la silhouette più alta da K = 2 a K = 10. Nel confronto
-  con 100 campioni simulati con le correlazioni osservate, la silhouette reale
-  è circa **0,292** e il massimo simulato è circa **0,232**.
+- **K = 2** raggiunge la silhouette più alta tra K = 2 e K = 10, pari a **0,292**.
 - **K = 5** è una scelta descrittiva per confrontare i profili con i cinque
-  ruoli. La silhouette reale (circa **0,178**) è vicina al massimo simulato
-  (circa **0,174**). L’Adjusted Rand Index tra ruoli e profili è **0,213**.
+  ruoli. La silhouette è **0,178** e l’Adjusted Rand Index tra ruoli e
+  profili è **0,213**.
 
-I massimi simulati riportati usano il **seme 0** e variano con il seme.
-
-**[Apri il notebook](NBA_notebook_progetto_PMP.ipynb)** · [Dati](data/) · [Grafici](images/) · [Confronto con le simulazioni](images/riferimento_simulazioni.png)
+**[Apri il notebook](NBA_notebook_progetto_PMP.ipynb)** · [Dati](data/) · [Grafici](images/)
 
 ## Esecuzione
 

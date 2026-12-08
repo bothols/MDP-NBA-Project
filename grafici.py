@@ -247,19 +247,3 @@ def confronto_curry_thompson(frequenze, giocatori):
            ylim=(0, 35), yticks=range(0, 35, 10), ylabel='Frequenza per 36 minuti', xlabel='Statistica')
     legenda(ax, 2, posizione='sotto')
     return figura
-
-
-def riferimento_simulazioni(verifica):
-    figura, ax = assi((8, 3.85), fondo=BLU_NOTTE)
-    x = np.arange(len(verifica))
-    for colonna, label, spostamento, colore in (
-        ('Silhouette reale', 'Dati reali', -0.18, '#6D9CFF'),
-        ('Massimo simulato', 'Massimo simulato', 0.18, '#9AAEC9'),
-    ):
-        barre = ax.bar(x + spostamento, verifica[colonna], 0.36, label=label, color=colore)
-        etichette_barre(ax, barre, 3, colore='white', peso='bold')
-    ax.set(xticks=x, xticklabels=[f'K = {k}' for k in verifica.index], ylim=(0, 0.35),
-           yticks=[0, 0.1, 0.2, 0.3], ylabel='Punteggio di silhouette', xlabel='Numero di gruppi (K)')
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda valore, _: decimale(valore)))
-    legenda(ax, 2)
-    return figura
