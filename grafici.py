@@ -233,17 +233,3 @@ def radar(percentili, giocatori, colori):
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.08), ncols=2, frameon=False,
               labelcolor=TESTO_SCURO, fontsize=10.4)
     return figura
-
-
-def confronto_curry_thompson(frequenze, giocatori):
-    figura, ax = assi((8.4, 4.2), fondo=PANNELLO)
-    x = np.arange(3)
-    for (pid, valori), spostamento, colore in zip(frequenze.iterrows(), (-0.17, 0.17), ('#FF7182', '#BEA1FF')):
-        persona = giocatori.loc[pid]
-        barre = ax.bar(x + spostamento, valori, width=0.34, color=colore,
-                       label=f'{persona.Player}\n{persona.Pos} · {persona.Profilo}')
-        etichette_barre(ax, barre, 1, colore='white', peso='bold')
-    ax.set(xticks=x, xticklabels=['Tentativi da tre', 'Punti', 'Assist'],
-           ylim=(0, 35), yticks=range(0, 35, 10), ylabel='Frequenza per 36 minuti', xlabel='Statistica')
-    legenda(ax, 2, posizione='sotto')
-    return figura
